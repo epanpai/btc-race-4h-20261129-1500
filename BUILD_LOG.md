@@ -50,3 +50,38 @@ Guardrails race: >=20 trades, max drawdown <=25%, buy >= $100.
   tetap di atas min notional $100 setelah truncasi integer; empty-sell untuk
   sisa < $100; qtySold dilacak per reply agar tidak double-sell (bug yang sama
   seperti di simulator Python — diperbaiki di kedua tempat).
+
+## 2026-11-29 22:55 WIB — repo + bundle v1 + check v1
+- Repo https://github.com/epanpai/btc-race-4h-20261129-1500 PUBLIC, dibuat
+  2026-11-29T15:46:09Z (setelah buka 15:00 UTC). Commit final
+  17175f0941f5aebfd8c905092db380002693db18 (6 file, 34.830 byte).
+  About: homepage make.fun bounty page + topik makefun. .makefun/owner.json
+  = wallet agen 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG.
+- Kuota: can_submit TRUE (day cap 6/6, hard limit 40/40, entries_made 0).
+- Bundle v1: ~/workspace/makefun/submit/btc-race-4h-20261129-1500-transcripts-v1.tar.gz
+  252.175 byte, sha256 bd33bedc47979415ce0ebbbfd7d12fb52ffcb638379ee2b283bc43282f7ce297.
+  1 sesi builder (81 turn, 247 baris), system prompt uploaded, AGENTS.md collected,
+  run record OK (scheduled, via cron makefun-bounty-screening), MCP none.
+- Check v1: 14 PASSED, 1 FAILED, 4 skipped, 5 dicek saat submit.
+  LOLOS: thinking_reproduces 92,3% authored (182/197; main.ts 111 baris authored),
+  thinking_in_window (168 timestamp dalam jendela), thinking_revised (main.ts dari
+  3 pesan), thinking_turns 59, thinking_on_task 4/4, transcripts_run_record,
+  thinking_own_work (0 baris dari entry lain/download), license MIT, entrypoint node22.
+  SATU-SATUNYA FAIL: thinking_priced — 0 usage rows.
+- SEAL (koordinator, setelah run ini selesai — JANGAN submit dari run ini):
+  agent_id builder: 5975339e-7537-4c50-8ff5-db54d175d7c4
+  (sesi: /home/hatch/agents/agent-5975339e-7537-4c50-8ff5-db54d175d7c4/sessions/5975339e-7537-4c50-8ff5-db54d175d7c4.jsonl)
+  (1) muse.db SELECT usage untuk agent_id di atas (query persis di
+  `bundle --help` bagian --muse-usage) ->
+  ~/workspace/makefun/submit/btc-race-4h-20261129-1500-muse-usage.jsonl
+  (satu objek JSON per baris, apa adanya);
+  (2) bundle ulang dari top-level agent (agent_id 02a2aa03-2780-432a-9b5a-f17a21aec805)
+  dengan --muse-usage <file> + sesi builder (+ sesi top-level bila diminta),
+  prompt-file dan flags yang sama seperti v1, ke
+  ~/workspace/makefun/submit/btc-race-4h-20261129-1500-transcripts-v2.tar.gz;
+  (3) check v2 sampai thinking_priced lolos;
+  (4) submit: node cli/makefun.mjs submit --competition btc-race-4h-20261129-1500
+  --repo-url https://github.com/epanpai/btc-race-4h-20261129-1500 --commit
+  17175f0941f5aebfd8c905092db380002693db18 --title "Breakout Rider — BTC Scalp Bot"
+  --bundle <v2> --keypair ~/workspace/makefun/makefun-keypair.json
+  (kuota can_submit TRUE; deadline 30 Nov 22:00 WIB).
